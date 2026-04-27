@@ -1,71 +1,120 @@
-// src/Pages/ContactPage.jsx
+import { useState } from 'react'
+import SEO from '../components/SEO'
+import Reveal from '../components/Reveal'
+import SectionHeading from '../components/SectionHeading'
+import { useSiteContent } from '../context/SiteContentContext'
 
-function ContactPage() {
+const initialForm = { name: '', email: '', phone: '', message: '' }
+
+export default function ContactPage() {
+  const { content } = useSiteContent()
+  const { siteMeta } = content
+  const [form, setForm] = useState(initialForm)
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleChange = ({ target: { name, value } }) => {
+    setForm((current) => ({ ...current, [name]: value }))
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    setSubmitted(true)
+    setForm(initialForm)
+  }
+
   return (
-    <section className="pt-24 pb-16 px-6 lg:px-20 bg-gray-50 min-h-screen">
-      <div className="max-w-5xl mx-auto">
-        <h1 className="text-4xl font-bold text-purple-700 text-center mb-6">Contact Us</h1>
-        <p className="text-center text-gray-600 mb-12">
-          We'd love to hear from you! Please fill out the form below and we’ll get back to you shortly.
-        </p>
+    <>
+      <SEO
+        title="Contact | THE PHOTOCLICK STUDIO"
+        description="Contact THE PHOTOCLICK STUDIO for photography bookings, WhatsApp support, and studio appointments."
+      />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {/* Contact Form */}
-          <form className="bg-white p-6 rounded-lg shadow space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Name</label>
-              <input
-                type="text"
-                placeholder="Your full name"
-                className="mt-1 w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Email</label>
-              <input
-                type="email"
-                placeholder="you@example.com"
-                className="mt-1 w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Message</label>
-              <textarea
-                rows="5"
-                placeholder="How can we help you?"
-                className="mt-1 w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
-              ></textarea>
-            </div>
-
-            <button
-              type="submit"
-              className="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 transition"
-            >
-              Send Message
-            </button>
-          </form>
-
-          {/* Studio Info */}
-          <div className="flex flex-col justify-center">
-            <div className="bg-purple-100 p-6 rounded-lg shadow">
-              <h2 className="text-xl font-semibold text-purple-800 mb-2">📍 Our Studio</h2>
-              <p className="text-gray-700 mb-2">123, Wedding Lane, Surat, Gujarat, India</p>
-
-              <h2 className="text-xl font-semibold text-purple-800 mt-6 mb-2">📞 Contact</h2>
-              <p className="text-gray-700 mb-1">Phone: +91 98765 43210</p>
-              <p className="text-gray-700">Email: contact@kalpeshstudio.com</p>
-
-              <h2 className="text-xl font-semibold text-purple-800 mt-6 mb-2">🕒 Hours</h2>
-              <p className="text-gray-700">Mon - Sat: 10:00 AM – 8:00 PM</p>
-              <p className="text-gray-700">Sunday: Closed</p>
-            </div>
-          </div>
+      <section className="page-shell">
+        <div className="page-hero">
+          <p className="page-eyebrow">Contact</p>
+          <h1 className="page-title">Get in touch, check availability, or walk into the studio with a clear plan.</h1>
+          <p className="page-copy">
+            This page includes contact form structure, WhatsApp action, social links, and a live map embed for easy discovery.
+          </p>
         </div>
-      </div>
-    </section>
+
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-20 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-12">
+          <Reveal className="space-y-6">
+            <div className="glass-panel p-8">
+              <SectionHeading eyebrow="Studio details" title="Reach us directly." />
+              <div className="mt-6 space-y-4 text-neutral-300">
+                <p>{siteMeta.address}</p>
+                <a className="block" href={`tel:${siteMeta.phone}`}>
+                  {siteMeta.phone}
+                </a>
+                <a className="block" href={`mailto:${siteMeta.email}`}>
+                  {siteMeta.email}
+                </a>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a href={`https://wa.me/${siteMeta.whatsapp}`} target="_blank" rel="noreferrer" className="btn-primary">
+                  WhatsApp
+                </a>
+                <a href={siteMeta.instagram} target="_blank" rel="noreferrer" className="btn-secondary">
+                  Instagram
+                </a>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-[2rem] border border-white/10">
+              <iframe
+                title="Studio location map"
+                src={siteMeta.mapsEmbed}
+                className="h-[340px] w-full"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <form onSubmit={handleSubmit} className="glass-panel space-y-5 p-8">
+              <SectionHeading eyebrow="Contact Form" title="Tell us what you are planning." />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="field">
+                  <span>Name</span>
+                  <input name="name" value={form.name} onChange={handleChange} required placeholder="Your name" />
+                </label>
+                <label className="field">
+                  <span>Email</span>
+                  <input name="email" type="email" value={form.email} onChange={handleChange} required placeholder="Email address" />
+                </label>
+                <label className="field">
+                  <span>Phone</span>
+                  <input name="phone" value={form.phone} onChange={handleChange} placeholder="Phone number" />
+                </label>
+                <label className="field">
+                  <span>Preferred response</span>
+                  <input value="Email or WhatsApp" readOnly />
+                </label>
+              </div>
+              <label className="field">
+                <span>Message</span>
+                <textarea
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  rows="6"
+                  placeholder="Share your event type, date, location, or anything else that helps us prepare."
+                />
+              </label>
+              <button type="submit" className="btn-primary w-full justify-center">
+                Send Message
+              </button>
+              {submitted ? (
+                <div className="rounded-2xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">
+                  Message captured. This frontend flow is ready to be connected to your preferred form backend.
+                </div>
+              ) : null}
+            </form>
+          </Reveal>
+        </div>
+      </section>
+    </>
   )
 }
-
-export default ContactPage

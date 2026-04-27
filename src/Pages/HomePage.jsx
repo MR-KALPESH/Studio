@@ -1,176 +1,249 @@
-import { useState, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import HeroSlider from '../components/HeroSlider'
+import Reveal from '../components/Reveal'
+import SEO from '../components/SEO'
+import SectionHeading from '../components/SectionHeading'
+import TestimonialSlider from '../components/TestimonialSlider'
+import {
+  blogPosts,
+  faqs,
+  pricingHighlights,
+  testimonials,
+} from '../data/siteData'
+import { useSiteContent } from '../context/SiteContentContext'
 
-const carouselImages = [
-  'https://cdn.pixabay.com/photo/2016/03/02/12/04/baby-1232243_1280.jpg',     // Born Baby
-  'https://cdn.pixabay.com/photo/2016/11/23/18/38/woman-1854284_1280.jpg',    // Model
-  'https://cdn.pixabay.com/photo/2021/11/21/11/57/father-6813857_1280.jpg',   // Family
-  'https://cdn.pixabay.com/photo/2023/01/25/12/31/couple-7743478_1280.jpg',   // Couple
-  'https://cdn.pixabay.com/photo/2017/07/14/10/43/in-love-2503412_1280.jpg',  // Together
-  'https://media.istockphoto.com/id/1298969037/photo/young-hindu-woman-in-traditional-indian-costume-lehenga-choli.jpg?s=612x612&w=0&k=20&c=Y9F_WMNDMdTW2EIaFlEDRBpSUJGhrmMaKNl5k9o-Sl8=', // Fashion
-]
-
-function HomePage() {
-  const [current, setCurrent] = useState(0)
-const navigate = useNavigate()
-
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % carouselImages.length)
-    }, 4000)
-    return () => clearInterval(interval)
-  }, [])
-
-  const prevSlide = () => {
-    setCurrent((prev) => (prev - 1 + carouselImages.length) % carouselImages.length)
-  }
-
-  const nextSlide = () => {
-    setCurrent((prev) => (prev + 1) % carouselImages.length)
-  }
-
+export default function HomePage() {
+  const { content } = useSiteContent()
+  const { categories, galleryItems, heroSlides, siteMeta } = content
   return (
-    <section className="pt-16 bg-white min-h-screen">
-      {/* 🔄 Carousel with overlay */}
-      <div className="relative w-full h-[60vh] sm:h-[70vh] lg:h-[90vh] overflow-hidden">
-        {carouselImages.map((img, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ${
-              index === current ? 'opacity-100 z-10' : 'opacity-0 z-0'
-            }`}
-          >
-            <img src={img} alt={`slide-${index}`} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
-              <h2 className="text-white text-2xl sm:text-4xl md:text-5xl font-bold px-4 text-center drop-shadow-lg">
-                {[
-                  'Newborn Magic Moments',
-                  'Elegant Portraits',
-                  'Timeless Family Bonds',
-                  'Wedding Love Stories',
-                  'Together Forever',
-                  'Bold Fashion Frames',
-                ][index]}
-              </h2>
-            </div>
+    <>
+      <SEO
+        title="THE PHOTOCLICK STUDIO | Premium Photography and Cinematic Films"
+        description="Premium photography website for THE PHOTOCLICK STUDIO featuring luxury wedding coverage, portraits, cinematic films, and bookings."
+      />
+
+      <HeroSlider slides={heroSlides} />
+
+      <section className="bg-neutral-950 pb-24">
+        <div className="mx-auto max-w-7xl px-6 pt-20 sm:px-8 lg:px-12">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Featured Categories"
+              title="A modern studio built for weddings, portraits, and milestone storytelling."
+              description="Every category is approached with polished art direction, premium retouching, and a client experience that feels as refined as the final work."
+            />
+          </Reveal>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {categories.map((category, index) => (
+              <Reveal key={category.title} delay={index * 70}>
+                <article className="group overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/5">
+                  <div className="overflow-hidden">
+                    <img
+                      src={category.image}
+                      alt={category.title}
+                      className="h-72 w-full object-cover transition duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-display text-2xl text-white">{category.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-neutral-300">{category.description}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
-        ))}
+        </div>
 
-        {/* Arrows */}
-        <button
-          onClick={prevSlide}
-          className="absolute top-1/2 left-4 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 z-20"
-        >
-          &#10094;
-        </button>
-        <button
-          onClick={nextSlide}
-          className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 z-20"
-        >
-          &#10095;
-        </button>
-      </div>
+        <div className="mx-auto mt-24 grid max-w-7xl gap-10 px-6 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-12">
+          <Reveal className="self-center">
+            <SectionHeading
+              eyebrow="About the Studio"
+              title="We create photographs that feel composed, intimate, and beautifully alive."
+              description="THE PHOTOCLICK STUDIO combines luxury event sensibility with a calm, people-first process. That means better energy on set, better images, and a stronger memory of the experience itself."
+            />
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link to="/about" className="btn-primary">
+                Learn About Us
+              </Link>
+              <Link to="/contact" className="btn-secondary">
+                Contact Studio
+              </Link>
+            </div>
+          </Reveal>
 
-      {/* ✨ Welcome Content */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-20 text-center mt-16">
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4 leading-tight tracking-tight">
-          Capturing Moments That Last Forever
-        </h1>
-        <p className="text-md md:text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-          Welcome to The PhotoClick Studio — where we transform memories into timeless art. Specializing in weddings,
-          portraits, events, and commercial photography.
-        </p>
+          <Reveal delay={100}>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {pricingHighlights.map((item) => (
+                <div key={item.label} className="glass-panel p-6">
+                  <p className="font-display text-4xl text-white">{item.value}</p>
+                  <p className="mt-3 text-sm uppercase tracking-[0.24em] text-neutral-400">{item.label}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
 
-        <Link
-          to="/contact"
-          className="inline-block bg-purple-600 text-white px-6 py-3 rounded-md text-lg font-semibold hover:bg-purple-700 transition"
-        >
-          Book a Shoot
-        </Link>
-      </div>
+        <div className="mx-auto mt-24 max-w-7xl px-6 sm:px-8 lg:px-12">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Featured Gallery"
+              title="A curated preview of recent frames across our signature categories."
+              description="Tap into the full portfolio to browse category-based filtering, modal viewing, and a backend-ready gallery structure."
+              align="center"
+            />
+          </Reveal>
 
+          <div className="masonry-grid mt-10">
+            {galleryItems.slice(0, 8).map((item, index) => (
+              <Reveal key={item.id} delay={index * 50} className="masonry-item">
+                <div className="group relative overflow-hidden rounded-[1.5rem] border border-white/10">
+                  <img src={item.image} alt={item.title} loading="lazy" className="w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <p className="text-xs uppercase tracking-[0.28em] text-brand-300">{item.category}</p>
+                    <h3 className="mt-2 text-lg text-white">{item.title}</h3>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
 
-{/* 🖼️ Services */}
-<div className="max-w-7xl mx-auto mt-20 px-6 lg:px-20">
-  <h2 className="text-3xl font-bold text-center text-gray-800 mb-12">Our Specialties</h2>
+          <div className="mt-10 text-center">
+            <Link to="/portfolio" className="btn-secondary">
+              Explore Full Portfolio
+            </Link>
+          </div>
+        </div>
 
-  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-    {/* Wedding */}
-    <div
-      onClick={() => navigate('/blog?category=wedding')}
-      className="cursor-pointer p-6 bg-white rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:-translate-y-1"
-    >
-      <img
-        src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f"
-        alt="Weddings"
-        className="h-48 w-full object-cover rounded mb-4"
-      />
-      <h3 className="text-xl font-semibold text-purple-700 mb-2">Wedding Photography</h3>
-      <p className="text-gray-600">Captured emotions from your special day, forever cherished.</p>
-    </div>
+        <div className="mx-auto mt-24 max-w-7xl px-6 sm:px-8 lg:px-12">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Testimonials"
+              title="Clients return for the work, and for how the process feels."
+            />
+          </Reveal>
+          <div className="mt-10 grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+            <Reveal>
+              <div className="rounded-[2rem] border border-white/10 bg-white/5 p-8">
+                <p className="text-sm uppercase tracking-[0.32em] text-brand-300">Experience promise</p>
+                <h3 className="mt-4 font-display text-3xl text-white">Clear direction, calm energy, premium delivery.</h3>
+                <p className="mt-4 leading-8 text-neutral-300">
+                  We build each shoot around timing, light, and comfort, so the final gallery feels effortless instead of overworked.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={80}>
+              <TestimonialSlider items={testimonials} />
+            </Reveal>
+          </div>
+        </div>
 
-    {/* Portrait */}
-    <div
-      onClick={() => navigate('/blog?category=portrait')}
-      className="cursor-pointer p-6 bg-white rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:-translate-y-1"
-    >
-      <img
-        src="https://images.unsplash.com/photo-1583337130417-3346a1f9f8f3"
-        alt="Portraits"
-        className="h-48 w-full object-cover rounded mb-4"
-      />
-      <h3 className="text-xl font-semibold text-purple-700 mb-2">Portrait Sessions</h3>
-      <p className="text-gray-600">Your personality through artistic and elegant portraits.</p>
-    </div>
+        <div className="mx-auto mt-24 max-w-7xl px-6 sm:px-8 lg:px-12">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Pricing Highlights"
+              title="Packages designed to book well and scale cleanly."
+              description="These highlights make the offer clear while leaving plenty of room for custom proposals and backend pricing later."
+              align="center"
+            />
+          </Reveal>
 
-    {/* Events */}
-    <div
-      onClick={() => navigate('/blog?category=events')}
-      className="cursor-pointer p-6 bg-white rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:-translate-y-1"
-    >
-      <img
-        src="https://images.unsplash.com/photo-1589227365533-67b4fef207e5"
-        alt="Events"
-        className="h-48 w-full object-cover rounded mb-4"
-      />
-      <h3 className="text-xl font-semibold text-purple-700 mb-2">Events & Parties</h3>
-      <p className="text-gray-600">From birthdays to business events, we cover it all.</p>
-    </div>
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {[
+              ['Essentials', 'Rs. 16,000+', 'Portraits, baby sessions, and intimate milestone shoots with curated edits.'],
+              ['Signature', 'Rs. 35,000+', 'Pre-wedding and brand stories with direction, location planning, and reel delivery.'],
+              ['Legacy', 'Rs. 85,000+', 'Wedding coverage with albums, films, and full-day storytelling support.'],
+            ].map(([title, price, text], index) => (
+              <Reveal key={title} delay={index * 70}>
+                <div className="glass-panel h-full p-8">
+                  <p className="text-sm uppercase tracking-[0.32em] text-brand-300">{title}</p>
+                  <h3 className="mt-4 font-display text-4xl text-white">{price}</h3>
+                  <p className="mt-4 leading-8 text-neutral-300">{text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
 
-    {/* Fashion */}
-    <div
-      onClick={() => navigate('/blog?category=fashion')}
-      className="cursor-pointer p-6 bg-white rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:-translate-y-1"
-    >
-      <img
-        src="https://cdn.pixabay.com/photo/2020/09/30/18/06/model-5617869_1280.jpg"
-        alt="Fashion"
-        className="h-48 w-full object-cover rounded mb-4"
-      />
-      <h3 className="text-xl font-semibold text-purple-700 mb-2">Fashion Photography</h3>
-      <p className="text-gray-600">Stylish looks and modern frames for personal or commercial use.</p>
-    </div>
-  </div>
-</div>
+        <div className="mx-auto mt-24 max-w-7xl px-6 sm:px-8 lg:px-12">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Journal"
+              title="Helpful planning notes, styling guidance, and studio thinking."
+            />
+          </Reveal>
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {blogPosts.slice(0, 3).map((post, index) => (
+              <Reveal key={post.slug} delay={index * 70}>
+                <article className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/5">
+                  <img src={post.image} alt={post.title} loading="lazy" className="h-64 w-full object-cover" />
+                  <div className="p-6">
+                    <p className="text-xs uppercase tracking-[0.28em] text-brand-300">{post.category}</p>
+                    <h3 className="mt-3 font-display text-2xl text-white">{post.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-neutral-300">{post.excerpt}</p>
+                    <Link to={`/blog/${post.slug}`} className="mt-5 inline-flex text-sm uppercase tracking-[0.28em] text-white">
+                      Read article
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
 
+        <div className="mx-auto mt-24 max-w-7xl px-6 sm:px-8 lg:px-12">
+          <Reveal>
+            <SectionHeading
+              eyebrow="FAQ"
+              title="Answers for the questions clients usually ask right before they enquire."
+              align="center"
+            />
+          </Reveal>
+          <div className="mx-auto mt-10 max-w-4xl space-y-4">
+            {faqs.map((faq) => (
+              <Reveal key={faq.question}>
+                <details className="glass-panel p-6">
+                  <summary className="cursor-pointer list-none font-medium text-white">{faq.question}</summary>
+                  <p className="mt-4 text-sm leading-7 text-neutral-300">{faq.answer}</p>
+                </details>
+              </Reveal>
+            ))}
+          </div>
+        </div>
 
-
-      {/* 📣 Call to Action */}
-      <div className="mt-20 bg-gradient-to-r from-purple-700 to-indigo-700 text-white py-12 px-6 text-center">
-        <h2 className="text-3xl font-bold mb-4">Let's Make Your Story Unforgettable</h2>
-        <p className="text-lg mb-6">
-          Contact us today and let’s turn your special moments into lifelong memories.
-        </p>
-        <Link
-          to="/contact"
-          className="inline-block bg-white text-purple-700 px-6 py-3 rounded-full text-lg font-semibold shadow hover:shadow-lg hover:bg-gray-100 transition"
-        >
-          Get in Touch
-        </Link>
-      </div>
-    </section>
+        <div className="mx-auto mt-24 max-w-7xl px-6 pb-8 sm:px-8 lg:px-12">
+          <Reveal>
+            <div className="rounded-[2rem] border border-brand-400/20 bg-gradient-to-r from-brand-500/10 via-white/5 to-brand-500/10 px-8 py-10">
+              <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.35em] text-brand-300">Contact + Social</p>
+                  <h2 className="mt-4 font-display text-4xl text-white">Let’s build something unforgettable.</h2>
+                  <p className="mt-4 max-w-2xl leading-8 text-neutral-300">
+                    Reach out for bookings, follow recent work on Instagram, or continue the conversation on WhatsApp for quick planning.
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-5 text-sm text-neutral-300">
+                    <a href={`mailto:${siteMeta.email}`}>{siteMeta.email}</a>
+                    <a href={`tel:${siteMeta.phone}`}>{siteMeta.phone}</a>
+                    <a href={siteMeta.instagram} target="_blank" rel="noreferrer">
+                      Instagram
+                    </a>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-4">
+                  <Link to="/contact" className="btn-secondary">
+                    Visit Contact Page
+                  </Link>
+                  <a href={`https://wa.me/${siteMeta.whatsapp}`} target="_blank" rel="noreferrer" className="btn-primary">
+                    WhatsApp Us
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
   )
 }
-
-export default HomePage

@@ -1,83 +1,78 @@
-import { useState } from 'react'
-import BlogPost from './BlogPost'
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import SEO from '../components/SEO'
+import Reveal from '../components/Reveal'
+import SectionHeading from '../components/SectionHeading'
+import { blogCategories, blogPosts } from '../data/siteData'
 
-function BlogPage() {
-  const blogs = [
-    {
-      id: 1,
-      category: 'wedding',
-      title: 'Wedding Wonders with THE PHOTOCLICK STUDIO',
-      content: [
-        'At THE PHOTOCLICK STUDIO, we specialize in capturing unforgettable wedding moments. From candid smiles to emotional vows, we ensure every detail is immortalized beautifully.',
-        'With creative direction and state-of-the-art equipment, our team brings elegance and storytelling to every wedding shoot. We understand that your big day deserves nothing less than perfect.',
-      ],
-      images: [
-        'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f',
-    'https://cdn.pixabay.com/photo/2016/11/14/04/25/bride-1822587_1280.jpg  ',
-    'https://cdn.pixabay.com/photo/2019/04/27/14/00/indian-4160039_1280.jpg',
-     'https://cdn.pixabay.com/photo/2016/11/19/14/28/bed-1839564_1280.jpg',
+export default function BlogPage() {
+  const [activeCategory, setActiveCategory] = useState('All')
 
-      ],
-    },
-    {
-      id: 2,
-      category: 'family',
-      title: 'Family Portrait Magic at THE PHOTOCLICK STUDIO',
-      content: [
-        'Family is everything. At THE PHOTOCLICK STUDIO, our family photo sessions are relaxed, genuine, and filled with warmth to bring out true connection.',
-        'From multi-generational portraits to casual home-style shoots, our expert photographers make every click count. Your memories deserve to be printed and preserved.',
-      ],
-      images: [
-     'https://cdn.pixabay.com/photo/2016/11/19/14/28/bed-1839564_1280.jpg',
-    'https://cdn.pixabay.com/photo/2024/09/04/18/46/krishna-9022596_1280.jpg',
-    'https://cdn.pixabay.com/photo/2016/11/19/14/28/bed-1839564_1280.jpg',
-    'https://cdn.pixabay.com/photo/2024/09/04/18/46/krishna-9022596_1280.jpg'
-      ],
-    },
-  ]
-
-  const [selectedCategory, setSelectedCategory] = useState('all')
-
-  const categories = ['all', ...new Set(blogs.map((b) => b.category))]
-
-  const filteredBlogs =
-    selectedCategory === 'all'
-      ? blogs
-      : blogs.filter((b) => b.category === selectedCategory)
+  const filteredPosts = useMemo(
+    () => (activeCategory === 'All' ? blogPosts : blogPosts.filter((post) => post.category === activeCategory)),
+    [activeCategory]
+  )
 
   return (
-    <div className="pt-24 max-w-6xl mx-auto px-6">
-      <h1 className="text-4xl font-bold text-center text-purple-700 mb-8">
-        Photography Blogs
-      </h1>
+    <>
+      <SEO
+        title="Blog | THE PHOTOCLICK STUDIO"
+        description="Read photography planning guides, styling tips, and studio insights from THE PHOTOCLICK STUDIO."
+      />
 
-      {/* 🔘 Category Filters */}
-      <div className="flex justify-center flex-wrap gap-4 mb-12">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-2 rounded-full border capitalize ${
-              selectedCategory === cat
-                ? 'bg-purple-700 text-white'
-                : 'bg-gray-100 text-gray-800 hover:bg-purple-100'
-            } transition`}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
+      <section className="page-shell">
+        <div className="page-hero">
+          <p className="page-eyebrow">Studio Journal</p>
+          <h1 className="page-title">SEO-friendly articles for planning, styling, and better shoot outcomes.</h1>
+          <p className="page-copy">
+            The structure is ready for dynamic fetching later, while already presenting a polished editorial layout with category filters.
+          </p>
+        </div>
 
-      {/* 📸 Blog Posts */}
-      {filteredBlogs.length > 0 ? (
-        filteredBlogs.map((blog) => (
-          <BlogPost key={blog.id} {...blog} />
-        ))
-      ) : (
-        <p className="text-center text-gray-500">No blogs in this category.</p>
-      )}
-    </div>
+        <div className="mx-auto max-w-7xl px-6 pb-20 sm:px-8 lg:px-12">
+          <Reveal>
+            <SectionHeading eyebrow="Categories" title="Browse by topic" align="center" />
+          </Reveal>
+
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            {blogCategories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setActiveCategory(category)}
+                className={`rounded-full px-5 py-3 text-sm transition ${
+                  activeCategory === category ? 'bg-brand-500 text-white' : 'border border-white/10 bg-white/5 text-neutral-300'
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-14 space-y-12">
+            {filteredPosts.map((post, index) => (
+              <Reveal key={post.slug}>
+                <article className="grid gap-8 overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 p-6 lg:grid-cols-2 lg:p-8">
+                  <div className={index % 2 === 1 ? 'lg:order-2' : ''}>
+                    <img src={post.image} alt={post.title} loading="lazy" className="h-full min-h-[280px] w-full rounded-[1.5rem] object-cover" />
+                  </div>
+                  <div className="flex flex-col justify-center">
+                    <p className="text-xs uppercase tracking-[0.32em] text-brand-300">{post.category}</p>
+                    <h2 className="mt-4 font-display text-3xl text-white">{post.title}</h2>
+                    <p className="mt-4 text-sm uppercase tracking-[0.2em] text-neutral-500">
+                      {post.date} • {post.author}
+                    </p>
+                    <p className="mt-5 max-w-xl text-base leading-8 text-neutral-300">{post.excerpt}</p>
+                    <Link to={`/blog/${post.slug}`} className="mt-6 inline-flex text-sm uppercase tracking-[0.28em] text-white">
+                      Read full article
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
-
-export default BlogPage

@@ -1,3 +1,102 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap");
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-neutral-950 font-sans text-white antialiased;
+  }
+
+  ::selection {
+    background: rgba(197, 155, 95, 0.35);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 font-medium text-white transition duration-300;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 font-medium text-white transition duration-300;
+  }
+
+  .glass-panel {
+    @apply rounded-[1.75rem] border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .page-shell {
+    @apply bg-neutral-950;
+  }
+
+  .page-hero {
+    @apply mx-auto max-w-5xl px-6 pb-12 pt-32 text-center sm:px-8 lg:px-12 lg:pt-36;
+  }
+
+  .page-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.4em] text-brand-300;
+  }
+
+  .page-title {
+    @apply mx-auto mt-5 max-w-4xl font-display text-4xl leading-tight text-white sm:text-5xl lg:text-6xl;
+  }
+
+  .page-copy {
+    @apply mx-auto mt-6 max-w-3xl text-base leading-8 text-neutral-300 sm:text-lg;
+  }
+
+  .field {
+    @apply flex flex-col gap-2 text-sm text-neutral-200;
+  }
+
+  .field span {
+    @apply text-xs font-semibold uppercase tracking-[0.24em] text-neutral-400;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    @apply rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none transition placeholder:text-neutral-500;
+  }
+
+  .masonry-grid {
+    column-count: 1;
+    column-gap: 1.25rem;
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1.25rem;
+  }
+
+  .btn-primary:hover {
+    @apply -translate-y-0.5 bg-brand-400;
+  }
+
+  .btn-secondary:hover {
+    @apply -translate-y-0.5 bg-white/10;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    @apply border-brand-400;
+  }
+}
+
+@media (min-width: 768px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1200px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
